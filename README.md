@@ -4,7 +4,7 @@
 
 [下载最新 PDF](https://github.com/Linfye/cuspea/releases/latest/download/CUSPEA.pdf) · [查找原页与源码](INDEX.md) · [校对记录](PROOFREADING.md) · [逐页核对](REVIEW.md) · [原书勘误](ERRATA.md)
 
-本仓库保存一份可编辑的中文 LaTeX 重排稿。正文 314 页，另附 64 页物理试题与解答影印页。引用时请核对原书。书名、原文、署名与图示的权利归相应权利人所有。源码和发布文件含学生名录，请注意访问范围。
+本仓库保存一份可编辑的中文 LaTeX 重排稿。正文 314 页，另附 64 页物理试题与解答影印页。引用时请核对原书。源码和发布文件含学生名录，请参阅[版权声明](#版权声明)和[字体声明](#字体声明)。
 
 ## 前言
 
@@ -27,6 +27,26 @@ PDF 第 21–24 页是可点击的目录。点击正文页眉右侧的书名可�
 | 学生名单 | 204–270 | 185–252 |
 | 回顾与总结、后记 | 271–314 | 253–297 |
 | 物理原页对照 | 315–378 | 59–122 |
+
+## 版权声明
+
+本项目以吴塘、柳怀祖编《CUSPEA 十年》第二版（北京大学出版社，2002 年 5 月）为底本。原书收录的文章、书信、试题、解答、插图等内容的著作权归各自权利人所有。影印、文字转录和插图重绘不改变原作的权利归属。
+
+本仓库公开源码，方便读者核对原书、复现排版和提交勘误。项目维护者未就原书内容授予转载、改编或再发行许可。使用这些材料时，请遵守适用法律，并在需要时取得权利人许可。项目新增的排版代码、构建脚本及校对文字尚未另行指定开源许可证。
+
+书中学生名录按原书收录。反馈版权、署名或个人信息问题时，请通过 [GitHub Issues](https://github.com/Linfye/cuspea/issues) 提供页码和问题类型，避免在公开讨论中重复披露个人信息。
+
+## 字体声明
+
+以下为 [v1.0.0 发布版](https://github.com/Linfye/cuspea/releases/tag/v1.0.0) PDF 使用的主要字体。[排版入口](main.tex) 通过 `ctex` 选用 Fandol 中文字体。编译时由 TeX 环境提供字体，仓库不单独分发字体文件。
+
+| 用途 | 字体与来源 | 许可 |
+|---|---|---|
+| 中文正文、标题及页眉 | [FandolSong、FandolHei](https://ctan.org/tex-archive/obsolete/fonts/fandol) | GNU GPL，附[字体例外条款](https://spdx.org/licenses/Font-exception-2.0.html) |
+| 西文正文、标题、页眉及部分数学符号 | [Latin Modern](https://ctan.org/pkg/lm) | [GUST Font License](https://www.ctan.org/license/gfl) |
+| 数学公式及特殊符号 | [AMSFonts 提供的 Computer Modern（Type 1）和 AMS Symbols](https://ctan.org/pkg/amsfonts) | [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/) |
+
+将字体嵌入 PDF 不会改变原书内容的授权范围。关于 SIL OFL 字体的嵌入方式，可参阅 [OFL 常见问题第 1.12 条](https://openfontlicense.org/ofl-faq/)。如需提取、修改或单独分发字体文件，请逐项查阅相应字体的许可证。
 
 ## 编译
 
