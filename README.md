@@ -6,6 +6,10 @@
 
 本仓库保存一份可编辑的中文 LaTeX 重排稿。正文 314 页，另附 64 页物理试题与解答影印页。引用时请核对原书。书名、原文、署名与图示的权利归相应权利人所有。源码和发布文件含学生名录，请注意访问范围。
 
+## 前言
+
+笔者在很多年前了解到这段历史就一直想找来这本书读一下，[中国科学技术大学新创校友基金会](https://www.ustcif.org.cn/default.php)在 10 多年前发过一个[电子版](https://www.ustcif.org.cn/global/files/File/News/UstcifNews/2014/Cuspea10Y2.PDF)但排版太差笔者就一直想效仿[力学概论](https://github.com/chianjin/outline-of-mechanics)重新用 Tex 排版一下但一直没有时间。直到最近 OpenAi 发布了 GPT-6.3 Astra 笔者就试着让它仿照本书第二版的扫描版重排了一下。一共大概花了一小时左右就完成了所有的排版，LGTM 于是就直接发布了。
+
 ## 阅读
 
 PDF 第 21–24 页是可点击的目录。点击正文页眉右侧的书名可返回目录。物理部分的页脚可在重排页和扫描页之间往返。仅读正文或打印时选择 PDF 第 1–314 页。
@@ -58,15 +62,4 @@ xelatex -halt-on-error -output-directory=output/pdf main.tex
 ```sh
 python -m pip install "pymupdf>=1.24"
 python tools/check.py
-```
-
-## 发布
-
-[GitHub Actions](.github/workflows/release.yml) 在推送 v 开头的标签时用 XeLaTeX 编译两遍，随后检查 PDF 的页序、图形、书签、链接、名单行数和倾斜角度。全部通过后创建同名 Release，附 CUSPEA.pdf、ERRATA.md 和 SHA256SUMS.txt。GitHub 同时提供标签对应的源码包。手动选择 main 运行只构建和检查，不发布。
-
-本地复测倾斜角度可安装 NumPy 后运行 `python tools/geometry.py`。发布新版本时，请将下例替换为未使用的版本号。
-
-```sh
-git tag -a v1.0.1 -m "《CUSPEA 十年》第二版 v1.0.1"
-git push origin main v1.0.1
 ```
