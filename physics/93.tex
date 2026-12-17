@@ -1,0 +1,32 @@
+\Eq{u_{\nu} = \frac{1}{L^3} \frac{dE}{d\nu} = kT \cdot 4\pi\nu^2 \cdot \frac{1}{c^3} \cdot 2 = \frac{8\pi}{c^3}\nu^2 kT,}
+
+for which the large $\nu$ behavior is completely wrong.
+
+b) For a particular mode of frequency $\nu$, the average energy is
+
+\Eq{\frac{\sum_{n=0}^{\infty} h\nu n e^{-h\nu n\beta}}{\sum_{n=0}^{\infty} e^{h\nu n\beta}} = -\frac{\partial}{\partial\beta} \ln \frac{1}{1-e^{-h\nu\beta}} = \frac{h\nu e^{-h\nu\beta}}{1-e^{h\nu\beta}},}
+
+so
+\Eq{u_{\nu} = \frac{8\pi}{c^3} \frac{h\nu^3}{e^{h\nu\beta} - 1},}
+
+where $\beta = 1/kT$.
+
+c) Power $\propto \int_{0}^{\infty} \frac{1}{c^3} \frac{h\nu^3}{e^{h\nu\beta} - 1} d\nu$
+
+\Eq{= \frac{(kT)^4}{c^3 h^3} \int_{0}^{\infty} \frac{x^3}{e^x - 1} dx \propto T^4.}
+
+\textbf{\color{ink}2.}\enspace a) $H = \frac{P_{\varphi}^2}{2I}, \quad I = \frac{M}{12} d^2.$
+
+\Eq{-\frac{\hbar^2}{2I} \frac{\partial^2}{\partial\varphi^2} \psi_m = E_m \psi_m} is solved by
+
+eigenfunctions $\psi_m = \frac{1}{\sqrt{2\pi}} e^{im\varphi},$
+
+eigenvalues $E_m = \frac{\hbar^2}{2I} m^2,$
+
+\Eq{m = 0, \pm 1, \pm 2, \dots.}
+
+\Fig{f93-0}{0.21}
+
+b) $E_m^{(1)} = -\int_{0}^{2\pi} \psi_m^* dQE \cos \varphi \psi_m d\varphi = 0,$
+
+\Eq{|\psi_m^{(1)}\rangle = -\sum_{m'} |\psi_{m'}\rangle \frac{\langle \psi_{m'} | QE d\cos \varphi | \psi_m \rangle}{E_m - E_m'}}

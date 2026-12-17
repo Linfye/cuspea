@@ -1,0 +1,12 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\foreach \y/\s in {0/valence,2.13/conduction}{
+\begin{scope}
+\clip (0,\y-.38) rectangle (3.9,\y+.38);
+\foreach \x in {-1,-.74,...,4}{\draw[thin] (\x,\y-.38)--++(.76,.76);}
+\end{scope}
+\node[fill=white] at (1.95,\y) {\s\ band};}
+\draw (0,.38)--(3.9,.38) node[right] {$E_v$} (0,1.75)--(3.9,1.75) node[right] {$E_c$};
+\draw[dashed] (0,1.16) node[left] {$E_d$}--(3.9,1.16);
+\draw[<-] (4.03,1.16)--(4.42,.91) node[right] {donor states};
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 39};
+\end{tikzpicture}

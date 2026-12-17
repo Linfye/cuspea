@@ -1,0 +1,10 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\foreach \x/\r/\i in {0/1.35/1,2.5/1.15/2}{
+ \draw (\x,0) circle (\r);
+ \fill (\x,0) circle (1.5pt) node[right] {$R_\i$};
+ \draw[dashed] (\x,0)--++(259:\r);
+ \draw[accent,->,thick] (\x,0) ++(125:.49) arc (125:55:.49);
+ \node at (\x,.78) {$\Omega_\i$};
+}
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 1};
+\end{tikzpicture}

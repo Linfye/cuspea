@@ -1,0 +1,43 @@
+\documentclass[10pt]{article}
+\usepackage[fontset=fandol,scheme=plain]{ctex}
+\usepackage[paperwidth=414bp,paperheight=594bp,left=39bp,right=39bp,top=45bp,bottom=42bp]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,adjustbox,tikz}
+\usepackage[unicode,hidelinks,bookmarksnumbered=false]{hyperref}
+\hypersetup{pdftitle={CUSPEA 十年（第二版）},pdfauthor={吴塘、柳怀祖 编}}
+\definecolor{ink}{HTML}{163B4B}
+\definecolor{accent}{HTML}{9A432E}
+\definecolor{line}{HTML}{A5B8BD}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\unitlength}{.8bp}
+\newcommand\folio[3]{\noindent\begin{picture}(0,0)%
+\put(0,26){\makebox[\linewidth][l]{\color{ink}\small #1\hfill\hyperlink{p21}{\sffamily CUSPEA\enspace 十年}}}%
+\put(0,12){\color{line}\rule{\linewidth}{.35pt}}%
+\put(0,-650){\makebox[\linewidth][l]{\color{ink}\footnotesize #2\hfill#3}}%
+\end{picture}\par\nointerlineskip}
+\newcommand\destpage[1]{\clearpage\phantomsection\hypertarget{p#1}{}}
+\newcommand\Row[5]{\put(#1,#2){\fontsize{#3bp}{14bp}\selectfont\resizebox{#4bp}{\height}{\strut #5}}}
+\newcommand\TableRule[4]{\put(#1,#2){\color{line}\rule{#3bp}{#4bp}}}
+\newcommand\Scan[2]{\rotatebox[origin=c]{#2}{\includegraphics[width=.974\linewidth,height=479bp,keepaspectratio]{assets/s#1.png}}}
+\newcommand\Art[4]{\put(#1,#2){\includegraphics[width=#3bp]{assets/#4.png}}}
+\newcommand\Plate[1]{\begin{picture}(420,615)\input{pages/#1.tex}\end{picture}}
+\newcommand\Part[2]{\vspace*{138bp}\par{\color{accent}\large\sffamily #1}\par
+\vspace{8bp}{\color{ink}\rule{\linewidth}{1pt}}\par\vspace{16bp}
+{\color{ink}\fontsize{22bp}{34bp}\selectfont\bfseries #2}\par}
+\newcommand\Entry[3]{\par\noindent\hyperlink{p#1}{#2\nobreak\dotfill\enspace #3}\par}
+\newcommand\Fig[2]{\par\smallskip\centerline{\resizebox{#2\linewidth}{!}{\input{figures/#1.tex}\unskip}}\smallskip}
+\newcommand\Instruction[1]{\par\medskip\hrule\smallskip\centerline{\small\bfseries #1}\smallskip\hrule\medskip}
+\newcommand\Heading[1]{\par\smallskip\centerline{\large\bfseries\color{ink}#1}\smallskip}
+\newcommand\Eq[1]{\par\centerline{\adjustbox{max width=.98\linewidth}{$\displaystyle #1$}}\smallskip}
+\newsavebox\leaf
+\newcommand\Physics[1]{%
+\sbox\leaf{\begin{minipage}{\linewidth}
+\fontsize{11}{15}\selectfont\raggedright
+\setlength{\parskip}{2pt}\setlength{\emergencystretch}{2em}
+\input{physics/#1.tex}
+\end{minipage}}%
+\typeout{Leaf #1: \the\dimexpr\ht\leaf+\dp\leaf\relax}%
+\makebox[\linewidth]{\adjustbox{max totalheight=485bp}{\usebox\leaf}}}
+\begin{document}
+\input{book}
+\end{document}

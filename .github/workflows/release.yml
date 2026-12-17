@@ -1,0 +1,64 @@
+name: Build and release CUSPEA
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install XeLaTeX and verification tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern python3-venv
+          python3 -m venv "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check/bin/pip" install 'pymupdf>=1.24,<2' 'numpy>=1.26,<3'
+      - name: Compile and validate the book
+        run: |
+          mkdir -p output/pdf
+          for pass in 1 2; do
+            xelatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=output/pdf main.tex
+          done
+          "$RUNNER_TEMP/check/bin/python" tools/check.py
+          "$RUNNER_TEMP/check/bin/python" tools/geometry.py
+          mkdir dist
+          cp output/pdf/main.pdf dist/CUSPEA.pdf
+          cp ERRATA.md dist/
+          cd dist
+          sha256sum CUSPEA.pdf ERRATA.md > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: book
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: book
+          path: dist
+      - name: Publish checked files
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          gh release create "$TAG" --verify-tag --title "《CUSPEA 十年》第二版 · $TAG" \
+            --notes "正文 314 页，附 64 页物理试题与解答原页对照。原书疑误见 ERRATA.md。源码见下方 Source code。" \
+            CUSPEA.pdf ERRATA.md SHA256SUMS.txt

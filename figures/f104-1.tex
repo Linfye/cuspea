@@ -1,0 +1,16 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\foreach \y/\s/\x in {4/A/.9,2/B/.9,0/C/0}{
+\draw (\x,\y)--(9.5,\y) node[right] {$V=0$};
+\draw (\x,\y-.86)--(9.5,\y-.86) node[right] {$I=0$};
+\node at (10.63,\y-.43) {$\Bigg\}\s$};}
+\foreach \y in {4,2}{
+\draw (.9,\y+.29)--(5.91,\y+.29) node[right] {1000 V}--(5.91,\y);
+\draw (1.2,\y)--++(0,.1);}
+\draw (.9,3.43)--(5.91,3.43) node[right] {20 A}--(5.91,3.14);
+\draw (.9,.85)--(5.91,.85) node[right] {$-20$ A}--(5.91,1.14);
+\draw[->] (6.82,3.52)--(7.47,3.52);\draw[<-] (6.82,1.58)--(7.47,1.58);
+\node[above] at (1.2,.04) {$-20$ ft};
+\draw (0,-.29)--(1.2,-.29) node[right] {$-1000$ V}--(1.2,0);
+\draw (0,-1.15)--(1.2,-1.15) node[right] {$-20$ A}--(1.2,-.86);
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 37};
+\end{tikzpicture}

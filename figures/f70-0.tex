@@ -1,0 +1,10 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\foreach \x in {0,2.5,5}{\draw (\x,0) circle (.41) node {$m$};}
+\foreach \x in {0,2.5}{
+ \begin{scope}[xshift=\x cm]
+ \draw (.41,0)--(.55,0) \foreach \i in {1,...,5}{.. controls +(.52,.56) and +(-.52,.56) .. ++(.28,0)} --(2.09,0);
+ \node at (1.25,.67) {$k$};
+ \end{scope}
+}
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 2};
+\end{tikzpicture}

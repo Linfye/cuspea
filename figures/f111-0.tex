@@ -1,0 +1,8 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\draw (-2,0)--(2,0);
+\foreach \x in {-1.77,-1.47,...,1.82}{\foreach \y in {.14,.39,.64,.89,1.14}{\fill (\x,\y) circle (.65pt);}}
+\draw[->] (0,.19)--(0,1.94) node[right] {$B$};
+\draw[->] (-.92,-2) node[below,align=center] {incident\\wave}--(-.92,0);
+\draw[->] (.92,0)--(.92,-2) node[below,align=center] {reflected\\wave};
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 229};
+\end{tikzpicture}

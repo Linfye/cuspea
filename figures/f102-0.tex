@@ -1,0 +1,13 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\foreach \x/\y/\s/\i in {0/0/1s/0,0/.8/2s/1,0/1.8/2p/1,2/1/2s/0,2/2.2/2p/0}{
+\draw (\x,\y)--++(1.55,0) node[midway,below] {$\s\quad S=\i$};}
+\draw (6.3,.8) ellipse (1.3 and .91);
+\draw[->,thick] (6.3,.8) ++(255:1.3 and .91) arc (255:290:1.3 and .91);
+\fill (7.22,.16) circle(1.8pt) node[below right] {$P$};
+\draw[->] (6.3,.8)--(6.3,2.65) node[above] {$B$};
+\draw[->] (6.4,.89)--(6.66,1.5) node[right] {$S$};
+\draw[->] (8,.8)--(8,2.1) node[midway,right] {$L$};
+
+\node[font=\footnotesize] at (1.6,-0.8) {fig. 33};
+\node[font=\footnotesize] at (6.3,-0.8) {fig. 34};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\draw (-3,-1) rectangle (3,1);
+\node[left] at (-3,.48) {Cross section};
+\foreach \x/\s in {-1/A,1/B}{
+ \draw (\x*.27,-1)--(\x*.27,1);
+ \draw[line width=3pt] (\x*.27,0)--(3.3*\x,0);
+ \draw[->] (3.4*\x,0)--(4*\x,0);
+ \node at (1.6*\x,.5) {Gas $\s$};
+ \draw[<-] (\x*.27,1.05)--(1.05*\x,1.55) node[above] {$\s$ permeable};
+}
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 7};
+\end{tikzpicture}

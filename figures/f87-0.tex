@@ -1,0 +1,9 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\foreach \y/\d/\e/\t in {3/1/1/0,1.5/0/-1/{\sqrt{k/m}},0/-1/1/{\sqrt{3k/m}}}{
+ \foreach \x/\u in {0/1,1.5/\d,3/\e}{
+ \ifnum\u=0\else\draw[->] (\x,\y) ++({-.48*\u},0)--++({1.02*\u},0);\fi
+ \draw[fill=white] (\x,\y) circle (.15);}
+ \node at (1.5,\y-.56) {$\omega=\t$};}
+\foreach \y/\i in {3/a,1.5/b,0/c}{\node[left] at (-.65,\y) {(\i)};}
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 20};
+\end{tikzpicture}

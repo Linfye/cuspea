@@ -1,0 +1,8 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\foreach \x/\s in {0/Z,4/Z+1}{
+\draw (\x,0) circle (.72);
+\fill (\x,0) circle (1.6pt) node[above] {$\s$};
+\fill (\x,0) ++(-60:.72) circle (1.6pt) node[below right] {$e^-$};}
+\draw[->] (1.45,0)--(2.55,0);
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 13};
+\end{tikzpicture}

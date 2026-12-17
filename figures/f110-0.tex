@@ -1,0 +1,13 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\draw (0,-2.72)--(0,2.92);
+\draw[->] (0,2.62) ++(59:.43 and .12) arc (59:379:.43 and .12);
+\node at (.88,2.65) {$\omega$};
+\draw (-.25,2)--(-1.66,0) node[midway,left=3pt] {$l$}--(-.25,-1.86) node[midway,left=3pt] {$l$};
+\draw (.25,2)--(1.66,0) node[midway,right=3pt] {$l$}--(.25,-1.86) node[midway,right=3pt] {$l$};
+\draw[fill=white] (-.25,2) rectangle (.25,2.21) (-.29,-2.42) rectangle (.29,-1.86);
+\node at (0,-2.14) {$M$};
+\foreach \x in {-1.66,1.66}{\draw[fill=white] (\x,0) circle(.31) node {$m$};}
+\draw[->] (0,1.26) arc (-90:-53:1.12);
+\node at (.36,.99) {$\theta$};
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 228};
+\end{tikzpicture}

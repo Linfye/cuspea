@@ -1,0 +1,11 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\draw[fill=ink!8] (0,0) circle (.32);
+\begin{scope}
+\clip (0,0) circle (.32);
+\foreach \y in {-.36,-.24,...,.36}{\draw[thick] (-.4,\y)--++(.8,.4);}
+\end{scope}
+\node[right] at (.38,0) {$m$};
+\draw[->,thick] (115:.32)--(115:1.92) node[midway,right=3pt] {$T_1$};
+\draw[->,thick] (215:.32)--(215:1.92) node[midway,below=3pt] {$T_2$};
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 233};
+\end{tikzpicture}

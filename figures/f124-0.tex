@@ -1,0 +1,10 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\draw (3.65,1.7)--(0,1.7)--(0,0)--(3.65,0);
+\foreach \x in {.18,.49,...,1.9}{\foreach \y in {.15,.44,...,1.63}{\fill (\x,\y) circle (.6pt);}}
+\draw[fill=ink!12] (2.42,0) rectangle (2.64,1.7);
+\foreach \y in {0,.24,...,1.45}{\draw (2.42,\y)--++(.22,.22);}
+\node at (2.19,.85) {$A$};
+\draw[->] (3.66,.85) node[right] {$p$}--(2.69,.85);
+\draw[->] (1.75,-.29)--(2.72,-.29) node[midway,below] {$x$};
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 234};
+\end{tikzpicture}

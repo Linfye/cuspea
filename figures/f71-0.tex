@@ -1,0 +1,10 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\foreach \y in {-.8,-.4,0,.4,.8}{\draw[->] (-2.4,\y)--(-1.6,\y);}
+\node at (-2.65,0) {$\mathbf H$};
+\draw[rotate=28] (0,0) ellipse (.34 and 1);
+\draw[dashed] (208:1.55)--(28:1.55);
+\fill (28:.34) circle (.04) (208:.34) circle (.04);
+\draw[->,accent] (1.45,.42) arc (-45:115:.34) node[above right=3pt] {$\omega$};
+\draw[<-] (.57,-.44)--(.98,-.85) node[right] {coil};
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 4};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[line width=.7pt,>=stealth,font=\small,draw=ink,inner sep=2pt]
+\draw (0,0) ellipse (.4 and .72);
+\draw (0,.72)--(4.8,.72) arc (90:-90:.4 and .72)--(0,-.72);
+\foreach \x in {-2.2,.9,2.2,3.5}{\foreach \y in {-.36,0,.36}{\draw[->] (\x,\y)--++(.56,0);}}
+\node at (-1.92,.69) {particle};\node at (-1.92,-.69) {beam};
+\node at (1.82,0) {$I$};
+\draw (0,-.72)--(0,-1.2) (4.8,-.72)--(4.8,-1.2);
+\draw[<->] (0,-1)--(4.8,-1) node[midway,fill=white] {$L$};
+\node[below=3pt,font=\footnotesize] at (current bounding box.south) {fig. 5};
+\end{tikzpicture}
